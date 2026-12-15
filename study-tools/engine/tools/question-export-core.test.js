@@ -214,11 +214,17 @@ eq('essay qtype', /<fieldentry>essay_question<\/fieldentry>/.test(esXml), true);
 eq('essay points 100', /<fieldlabel>points_possible<\/fieldlabel>\s*<fieldentry>100<\/fieldentry>/.test(esXml), true);
 eq('essay response_str + render_fib', /<response_str[\s\S]*<render_fib/.test(esXml), true);
 eq('essay no respcondition', /<respcondition/.test(esXml), false);
-eq('essay text/plain mattext', /<mattext texttype="text\/plain">/.test(esXml), true);
-eq('essay contains question', esXml.indexOf('How did geography shape the North &amp; South?') >= 0, true);
-eq('essay contains keyTerms', esXml.indexOf('Key terms to consider: sectionalism, Cotton Kingdom') >= 0, true);
-eq('essay contains starters', esXml.indexOf('Suggested sentence starters:') >= 0, true);
-eq('essay contains starter bullet', esXml.indexOf('- Geography pushed') >= 0, true);
+// The stem is HTML so Canvas keeps the parts apart: a bold, larger question,
+// a labeled line of key terms, and the starters as a list.
+function unXml(v) { return v.replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&apos;/g, "'").replace(/&amp;/g, '&'); }
+var esHtml = unXml((esXml.match(/<mattext texttype="text\/html">([^<]*)<\/mattext>/) || [])[1] || '');
+eq('essay stem is html, not plain text', /<mattext texttype="text\/plain">/.test(esXml), false);
+eq('essay stem html is escaped inside the xml', /<mattext texttype="text\/html">&lt;p&gt;/.test(esXml), true);
+eq('essay question is bold and one size up', esHtml.indexOf('<p><span style="font-size: 14pt;"><strong>How did geography shape the North &amp; South?</strong></span></p>') === 0, true);
+eq('essay key terms get a bold label', esHtml.indexOf('<p><strong>Key terms to consider:</strong> sectionalism, Cotton Kingdom</p>') >= 0, true);
+eq('essay starters get a bold label', esHtml.indexOf('<p><strong>Suggested sentence starters:</strong></p>') >= 0, true);
+eq('essay starters are a list', esHtml.indexOf('<ul><li>Geography pushed...</li><li>In the North...</li></ul>') >= 0, true);
+eq('essay with no key terms or starters is just the question', unXml((core.renderEssayItem({ id: 0, question: 'Q?', _essay: { keyTerms: [], sentenceStarters: [] }, options: [], correctIndex: -1 }, 1).match(/<mattext texttype="text\/html">([^<]*)<\/mattext>/) || [])[1]), '<p><span style="font-size: 14pt;"><strong>Q?</strong></span></p>');
 eq('essay no rubric word', esXml.toLowerCase().indexOf('rubric') === -1, true);
 eq('essay no exemplar', esXml.indexOf('exemplar') === -1, true);
 

@@ -5,6 +5,11 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [8.55.145] - 2026-12-15
+
+### Fixed
+- **Short-answer essays exported to Canvas were hard to read.** The question, the key terms and the sentence starters arrived as one run-on paragraph, because Canvas joins plain-text lines together. The Question Exporter now sends the stem as formatted text: the question in bold and one size larger (14pt), a bold **Key terms to consider:** line, and the sentence starters as a bulleted list under a bold label. The content is the same. Reported by the teacher on Dec 15 with a screenshot of the imported question. Quizzes already in Canvas keep the old look; export and import again to get the new one.
+
 ## [8.55.144] - 2026-12-15
 
 ### Added

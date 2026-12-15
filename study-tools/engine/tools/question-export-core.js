@@ -351,17 +351,19 @@
   function renderEssayItem(q, idx) {
     var itemId = 'q' + idx;
     var ess = q._essay || {};
-    var blocks = [String(q.question || '').trim()];
+    // HTML, not plain text: Canvas runs plain-text lines together into one
+    // paragraph, which made the key terms and starters unreadable (Dec 15 2026).
+    // The question is bold and one size up (14pt is a size Canvas's own editor
+    // offers); key terms and starters each get a bold label, starters as a list.
+    var blocks = ['<p><span style="font-size: 14pt;"><strong>' + xmlEscape(String(q.question || '').trim()) + '</strong></span></p>'];
     if (ess.keyTerms && ess.keyTerms.length) {
-      blocks.push('');
-      blocks.push('Key terms to consider: ' + ess.keyTerms.join(', '));
+      blocks.push('<p><strong>Key terms to consider:</strong> ' + xmlEscape(ess.keyTerms.join(', ')) + '</p>');
     }
     if (ess.sentenceStarters && ess.sentenceStarters.length) {
-      blocks.push('');
-      blocks.push('Suggested sentence starters:');
-      ess.sentenceStarters.forEach(function (s) { blocks.push('- ' + s); });
+      blocks.push('<p><strong>Suggested sentence starters:</strong></p>');
+      blocks.push('<ul>' + ess.sentenceStarters.map(function (s) { return '<li>' + xmlEscape(s) + '</li>'; }).join('') + '</ul>');
     }
-    var combined = blocks.join('\n');
+    var combined = blocks.join('');
     return [
       '    <item ident="' + itemId + '" title="Question ' + idx + '">',
       '      <itemmetadata><qtimetadata>',
@@ -369,7 +371,7 @@
       '        <qtimetadatafield><fieldlabel>points_possible</fieldlabel><fieldentry>100</fieldentry></qtimetadatafield>',
       '      </qtimetadata></itemmetadata>',
       '      <presentation>',
-      '        <material><mattext texttype="text/plain">' + xmlEscape(combined) + '</mattext></material>',
+      '        <material><mattext texttype="text/html">' + xmlEscape(combined) + '</mattext></material>',
       '        <response_str ident="response1" rcardinality="Single">',
       '          <render_fib><response_label ident="answer1" rshuffle="No"/></render_fib>',
       '        </response_str>',
