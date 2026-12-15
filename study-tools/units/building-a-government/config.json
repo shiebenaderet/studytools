@@ -2127,21 +2127,25 @@
                 {
                     "text": "Overrides a veto with a two-thirds vote",
                     "bin": "legislative",
+                    "check": true,
                     "explanation": "If two-thirds of both the House and the Senate vote again, a bill becomes law without the president."
                 },
                 {
                     "text": "Approves treaties with a two-thirds vote",
                     "bin": "legislative",
+                    "check": true,
                     "explanation": "The president makes treaties, but two-thirds of the Senate must approve them."
                 },
                 {
                     "text": "Impeaches and removes officials",
                     "bin": "legislative",
+                    "check": true,
                     "explanation": "The House impeaches, or accuses, and the Senate holds the trial. Both are part of Congress."
                 },
                 {
                     "text": "Approves the president's choices for judges",
                     "bin": "legislative",
+                    "check": true,
                     "explanation": "The Senate must confirm judges and other top officials, a check on the president."
                 },
                 {
@@ -2157,6 +2161,7 @@
                 {
                     "text": "Vetoes bills passed by Congress",
                     "bin": "executive",
+                    "check": true,
                     "explanation": "A veto is the president's check on Congress."
                 },
                 {
@@ -2167,16 +2172,19 @@
                 {
                     "text": "Chooses Supreme Court justices",
                     "bin": "executive",
+                    "check": true,
                     "explanation": "The president nominates justices, and the Senate confirms them."
                 },
                 {
                     "text": "Pardons people convicted of federal crimes",
                     "bin": "executive",
+                    "check": true,
                     "explanation": "Article II gives the president the power to pardon."
                 },
                 {
                     "text": "Decides whether a law follows the Constitution",
                     "bin": "judicial",
+                    "check": true,
                     "explanation": "This is judicial review. In Marbury v. Madison in 1803, the Supreme Court first used it to strike down a federal law."
                 },
                 {
@@ -2192,6 +2200,7 @@
                 {
                     "text": "Can declare an action of the president unconstitutional",
                     "bin": "judicial",
+                    "check": true,
                     "explanation": "The courts check the president as well as Congress."
                 }
             ]

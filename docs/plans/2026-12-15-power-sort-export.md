@@ -27,6 +27,14 @@
 3. For Categorization, one question with all 17 powers, or several smaller questions (for example 6 powers each)? Seventeen draggable answers is a lot on a Chromebook screen.
 4. Should explanations go in as feedback (item 3)?
 
+## Teacher Answers (2026-12-15)
+
+- He exported a Categorization question from a New Quiz and shared the zip the same day, so item 2 could be built from a real Canvas export. The question XML is kept as `engine/tools/_canvas-fixtures/categorization-export.xml`.
+- **One question, ten powers:** three powers in two categories and four in the third, "with that explained clearly in the instruction," and one check in each category. Built as **Pick a quiz set: 4, 3 and 3**; the instruction is written from the counts and does not say which category gets four.
+- Multiple choice (item 1) was not answered. It came along because Blooket and GiMKit need it, and Canvas can use it by switching the question type.
+- Feedback (item 3) was not answered and is not built. The sample export carried no feedback, so there is no pattern for it yet.
+- Open: which powers count as checks. Nine are marked in Which Branch? and need his confirmation.
+
 ## After Deploy
 
 - Import one Power Sort .zip into a sandbox course as a New Quiz. Check that the choices or categories show, and that the right answers score.

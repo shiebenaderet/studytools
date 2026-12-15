@@ -5,6 +5,12 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [8.55.144] - 2026-12-15
+
+### Added
+- **A Power Sort can go on a Canvas quiz.** The Question Exporter has a new **Power Sort** source. For Canvas it builds one drag-and-sort **Categorization** question for New Quizzes, copied from a Categorization question Canvas itself exported (kept as `_canvas-fixtures/categorization-export.xml`). **Pick a quiz set: 4, 3 and 3** selects ten powers, four from the category with the most and three from each of the others, with exactly one check on another branch in each category; the selection can be changed in Refine. The question's instruction is written from the real counts ("Two categories get 3 powers each, and one category gets 4."), and Canvas scores it by category. The same powers export as multiple choice, one question per power with the categories as the three choices, for Blooket, GiMKit or Canvas. Works for both Unit 3 sorts. Requested by the teacher on Dec 15. Plan: `docs/plans/2026-12-15-power-sort-export.md`. Tested in a browser and against the package checker; not yet imported into Canvas.
+- **Checks on another branch are marked in Which Branch?** Nine powers carry `"check": true` (override a veto, approve treaties, impeach, approve judges; veto, choose justices, pardon; rule on a law, rule on the president). Students see no change. The teacher should confirm the list.
+
 ## [8.55.143] - 2026-11-16
 
 ### Fixed

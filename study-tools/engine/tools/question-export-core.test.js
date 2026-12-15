@@ -356,8 +356,101 @@ eq('a "__proto__" topic is ignored', core.chapterSummary(['__proto__'], chIdx), 
 eq('id without chapters is unchanged', core.canvasAssessmentId({ unitId: 'building-a-government', source: 'vocab' }), 'building-a-government-vocab');
 eq('id with chapters', core.canvasAssessmentId({ unitId: 'building-a-government', source: 'vocab', chapterTag: 'ch1-2' }), 'building-a-government-vocab-ch1-2');
 
+// === Power Sort: rows, quiz set, and the Categorization question ===
+var psConfig = { powerSorts: [{
+  id: 'branches', title: 'Which Branch?', prompt: 'Which branch of the national government has this power?',
+  bins: [{ id: 'leg', label: 'Legislative' }, { id: 'exe', label: 'Executive' }, { id: 'jud', label: 'Judicial' }],
+  items: [
+    { text: 'Writes laws', bin: 'leg' }, { text: 'Declares war', bin: 'leg' }, { text: 'Spends money', bin: 'leg' },
+    { text: 'Taxes & tariffs', bin: 'leg' }, { text: 'Overrides a veto', bin: 'leg', check: true }, { text: 'Impeaches', bin: 'leg', check: true },
+    { text: 'Enforces laws', bin: 'exe' }, { text: 'Commands the army', bin: 'exe' }, { text: 'Makes treaties', bin: 'exe' },
+    { text: 'Vetoes bills', bin: 'exe', check: true }, { text: 'Pardons', bin: 'exe', check: true },
+    { text: 'Explains laws', bin: 'jud' }, { text: 'Settles disputes', bin: 'jud' },
+    { text: 'Judicial review', bin: 'jud', check: true }, { text: 'Rules on the president', bin: 'jud', check: true },
+    { text: 'No such bin', bin: 'nowhere' }
+  ]
+}] };
+var psRows = core.normalizePowerSort(psConfig, 'branches');
+eq('power sort: an item with an unknown bin is left out', psRows.length, 15);
+eq('power sort: the row asks the prompt about the power', psRows[1].question, 'Which branch of the national government has this power? Declares war');
+deepEq('power sort: the choices are the bins, in bin order', psRows[9].options, ['Legislative', 'Executive', 'Judicial']);
+eq('power sort: the right choice is the power\'s bin', psRows[9].correctIndex, 1);
+eq('power sort: an unknown sort id falls back to the first sort', core.normalizePowerSort(psConfig, 'nope').length, 15);
+eq('power sort: a unit with no sorts gives no rows', core.normalizePowerSort({}, 'x').length, 0);
+
+var keepOrder = function (a) { return a.slice(); };
+var psIds = core.pickPowerSortSet(psRows, [4, 3, 3], keepOrder);
+var psSet = psRows.filter(function (q) { return psIds.indexOf(q.id) >= 0; });
+function psCount(k) { return psSet.filter(function (q) { return q.correctIndex === k; }).length; }
+deepEq('quiz set: 4, 3 and 3, the biggest share to the category with the most powers', [psCount(0), psCount(1), psCount(2)], [4, 3, 3]);
+[0, 1, 2].forEach(function (k) {
+  eq('quiz set: exactly one check in category ' + k, psSet.filter(function (q) { return q.correctIndex === k && q._sort.check; }).length, 1);
+});
+var noChecks = psRows.map(function (q) { return Object.assign({}, q, { _sort: Object.assign({}, q._sort, { check: false }) }); });
+eq('quiz set: a sort with no checks marked still gets 10 powers', core.pickPowerSortSet(noChecks, [4, 3, 3], keepOrder).length, 10);
+
+eq('count sentence: 4, 3 and 3', core.sortCountSentence([4, 3, 3]), 'Two categories get 3 powers each, and one category gets 4.');
+eq('count sentence: all the same', core.sortCountSentence([3, 3, 3]), 'Each category gets 3 powers.');
+eq('count sentence: all different', core.sortCountSentence([5, 3, 2]), 'One category gets 2 powers, one category gets 3, and one category gets 5.');
+eq('stem: says how many powers and how they split', core.categorizationStem(psSet),
+  'Which branch of the national government has each power? Drag all 10 powers into the right category. Two categories get 3 powers each, and one category gets 4.');
+
+var catPkg = core.buildCanvasPackage(psSet, { source: 'powerSort', unitId: 'unit', sortId: 'branches', title: 'Sort' });
+eq('categorization: quiz id names the sort', catPkg.assessmentId, 'unit-powersort-branches');
+eq('multiple-choice sort gets its own quiz id', core.canvasAssessmentId({ unitId: 'unit', source: 'powerSort', sortId: 'branches', sortStyle: 'mc' }), 'unit-powersort-branches-mc');
+var catXml = catPkg.fileMap['unit-powersort-branches/unit-powersort-branches.xml'];
+eq('categorization: one question for the whole set', (catXml.match(/<item /g) || []).length, 1);
+eq('categorization: question type', /<fieldentry>categorization_question<\/fieldentry>/.test(catXml), true);
+eq('categorization: one response_lid per category', (catXml.match(/<response_lid /g) || []).length, 3);
+eq('categorization: every category lists every answer', (catXml.match(/<response_label /g) || []).length, 30);
+eq('categorization: one key line per power', (catXml.match(/<varequal /g) || []).length, 10);
+eq('categorization: a third of the score per category', (catXml.match(/<setvar action="Add" varname="SCORE">33\.33<\/setvar>/g) || []).length, 3);
+eq('categorization: answers are the powers, without the prompt', />Declares war</.test(catXml) && !/>Which branch[^<]*Declares war</.test(catXml), true);
+eq('categorization: an ampersand is escaped', /Taxes &amp; tariffs/.test(catXml) || psSet.every(function (q) { return q._sort.text !== 'Taxes & tariffs'; }), true);
+deepEq('categorization: package passes its own check', core.selfCheckPackage(catPkg), []);
+eq('categorization: same set, same file', core.buildCanvasPackage(psSet, { source: 'powerSort', unitId: 'unit', sortId: 'branches', title: 'Sort' }).fileMap['unit-powersort-branches/unit-powersort-branches.xml'], catXml);
+// The key puts each power under its own category
+var catLids = catXml.match(/<response_lid [\s\S]*?<\/response_lid>/g);
+psSet.forEach(function (q) {
+  var ansId = (catXml.match(new RegExp('<response_label ident="([^"]+)">\\s*<material><mattext texttype="text/plain">' + core.xmlEscape(q._sort.text).replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '<')) || [])[1];
+  var catId = (catXml.match(new RegExp('<varequal respident="([^"]+)">' + ansId + '<')) || [])[1];
+  var lid = catLids.filter(function (l) { return l.indexOf('<response_lid ident="' + catId + '"') === 0; })[0] || '';
+  eq('categorization key: ' + q._sort.text, (lid.match(/<mattext texttype="text\/plain">([^<]+)</) || [])[1], q.options[q.correctIndex]);
+});
+
+// The shape matches a Categorization question Canvas itself exported (2026-12-15).
+var fsx = require('fs'), pathx = require('path');
+var canvasCat = fsx.readFileSync(pathx.join(__dirname, '_canvas-fixtures', 'categorization-export.xml'), 'utf8');
+function metaLabels(xml) { return (xml.match(/<fieldlabel>[^<]+<\/fieldlabel>/g) || []).filter(function (l) { return l.indexOf('cc_maxattempts') < 0; }).join(','); }
+function tagOrder(xml) {
+  var item = (xml.match(/<item [\s\S]*?<\/item>/) || [''])[0];
+  return (item.match(/<\/?(presentation|response_lid|render_choice|resprocessing|outcomes|respcondition|conditionvar|setvar)\b/g) || [])
+    .join('').replace(/(<response_lid<render_choice<\/render_choice<\/response_lid)+/g, 'LIDS').replace(/(<respcondition<conditionvar<\/conditionvar<setvar<\/setvar<\/respcondition)+/g, 'CONDS');
+}
+function attrs(xml, re) { return (xml.match(re) || []).filter(function (v, i, a) { return a.indexOf(v) === i; }).join(','); }
+deepEq('matches Canvas: Canvas\'s own export passes the check', core.checkCategorizationItem((canvasCat.match(/<item [\s\S]*?<\/item>/) || [''])[0]), []);
+eq('matches Canvas: same metadata fields in the same order', metaLabels(catXml), metaLabels(canvasCat));
+eq('matches Canvas: same element order', tagOrder(catXml), tagOrder(canvasCat));
+eq('matches Canvas: categories take many answers', attrs(catXml, /rcardinality="[^"]+"/g), attrs(canvasCat, /rcardinality="[^"]+"/g));
+eq('matches Canvas: score adds up by category', attrs(catXml, /<setvar action="[^"]+" varname="[^"]+"/g), attrs(canvasCat, /<setvar action="[^"]+" varname="[^"]+"/g));
+eq('matches Canvas: idents are UUID-shaped', (catXml.match(/<response_lid ident="([^"]+)"/) || [])[1].replace(/[0-9a-f]/g, 'x'), (canvasCat.match(/<response_lid ident="([^"]+)"/) || [])[1].replace(/[0-9a-f]/g, 'x'));
+
+// Checks that catch a broken Categorization question
+var brokenCat = catXml.replace(/<varequal respident="([^"]+)">([^<]+)<\/varequal>/, '<varequal respident="$1">$2</varequal>\n<varequal respident="$1">$2</varequal>');
+eq('self-check: an answer keyed twice is caught', core.selfCheckPackage({ assessmentId: catPkg.assessmentId, fileMap: Object.assign({}, catPkg.fileMap, { 'unit-powersort-branches/unit-powersort-branches.xml': brokenCat }) }).some(function (e) { return /keyed to two categories/.test(e); }), true);
+eq('rule: one category is not a sort', core.validateForCanvas(psSet.filter(function (q) { return q.correctIndex === 0; }), { title: 'T', source: 'powerSort' }).errors.some(function (e) { return e.ruleId === 'sort-two-categories'; }), true);
+eq('rule: three categories pass', core.validateForCanvas(psSet, { title: 'T', source: 'powerSort' }).ok, true);
+
+// Multiple choice from the same rows (Blooket, GiMKit, or Canvas when asked)
+var mcSortPkg = core.buildCanvasPackage(psSet, { source: 'powerSort', sortStyle: 'mc', unitId: 'unit', sortId: 'branches', title: 'Sort' });
+var mcSortXml = mcSortPkg.fileMap['unit-powersort-branches-mc/unit-powersort-branches-mc.xml'];
+eq('sort as multiple choice: one question per power', (mcSortXml.match(/<fieldentry>multiple_choice_question<\/fieldentry>/g) || []).length, 10);
+eq('sort as multiple choice: three choices, no empty fourth', (mcSortXml.match(/<response_label /g) || []).length, 30);
+deepEq('sort as multiple choice: package passes its own check', core.selfCheckPackage(mcSortPkg), []);
+eq('sort to Blooket: the right answer is the bin\'s number', core.formatBlooket([psRows[9]]).split('\r\n')[1], '"1","Which branch of the national government has this power? Vetoes bills","Legislative","Executive","Judicial","","20","2"');
+
 if (failures.length) {
-  console.log('FAIL (' + failures.length + ')');
+  console.log('FAIL ('  + failures.length + ')');
   failures.forEach(function (f) { console.log('- ' + f); });
   process.exit(1);
 }
