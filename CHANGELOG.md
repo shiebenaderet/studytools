@@ -5,6 +5,11 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [8.55.147] - 2026-12-15
+
+### Changed
+- **The length target on exported short-answer essays starts with a check mark:** "✅ Aim for three to four sentences." Requested by the teacher on Dec 15.
+
 ## [8.55.146] - 2026-12-15
 
 ### Changed
