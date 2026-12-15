@@ -348,7 +348,8 @@
       '    </item>'
     ].join('\n');
   }
-  var ESSAY_TARGET = 'Aim for three to four sentences.';
+  // The check mark is a numeric entity so it survives any encoding on the way into Canvas.
+  var ESSAY_TARGET = '&#9989; Aim for three to four sentences.';
   function renderEssayItem(q, idx) {
     var itemId = 'q' + idx;
     var ess = q._essay || {};
