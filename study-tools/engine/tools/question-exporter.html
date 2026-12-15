@@ -588,7 +588,7 @@
     else if (state.source === 'mapRegions') state.questions = window.QExport.normalizeMapRegions(window.MapRender.getRegions(state.mapKey), state.mapKey);
     else if (state.source === 'powerSort') state.questions = window.QExport.normalizePowerSort(cfg, state.sortId);
     else if (state.source === 'shortAnswer') state.questions = (cfg.shortAnswerQuestions || []).map(function (sa, i) {
-      return { id: i, question: sa.question || '', options: [], correctIndex: -1, topic: sa.topic || 'Uncategorized', _essay: { keyTerms: sa.keyTerms || [], sentenceStarters: sa.sentenceStarters || [] } };
+      return { id: i, question: sa.question || '', options: [], correctIndex: -1, topic: sa.topic || 'Uncategorized', _essay: { keyTerms: sa.keyTerms || [], sentenceStarters: sa.sentenceStarters || [], starterLabels: sa.starterLabels || [] } };
     });
     else state.questions = window.QExport.normalizeQuestions(cfg);
     renderSourceControls();

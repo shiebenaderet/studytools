@@ -5,6 +5,11 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [8.55.146] - 2026-12-15
+
+### Changed
+- **Short-answer essays in Canvas read like the class handouts.** Under the bold question there is now a length target ("Aim for three to four sentences.") and a thin line that separates the question from the help. The help uses the handouts' names, **Words to Use** and **Sentence Starters**. Blanks in starters are six underscores, so they read as blanks. A starter can show its job in bold (**Answer:**, **Evidence:**, **Explain:**) when the unit names it in a new optional `starterLabels` list beside `sentenceStarters`; Unit 3's six questions have them. Students see no change on the study site. Requested by the teacher on Dec 15. The line and the labels were not import-tested in Canvas before going live.
+
 ## [8.55.145] - 2026-12-15
 
 ### Fixed

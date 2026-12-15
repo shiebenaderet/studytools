@@ -348,20 +348,32 @@
       '    </item>'
     ].join('\n');
   }
+  var ESSAY_TARGET = 'Aim for three to four sentences.';
   function renderEssayItem(q, idx) {
     var itemId = 'q' + idx;
     var ess = q._essay || {};
     // HTML, not plain text: Canvas runs plain-text lines together into one
     // paragraph, which made the key terms and starters unreadable (Dec 15 2026).
     // The question is bold and one size up (14pt is a size Canvas's own editor
-    // offers); key terms and starters each get a bold label, starters as a list.
-    var blocks = ['<p><span style="font-size: 14pt;"><strong>' + xmlEscape(String(q.question || '').trim()) + '</strong></span></p>'];
-    if (ess.keyTerms && ess.keyTerms.length) {
-      blocks.push('<p><strong>Key terms to consider:</strong> ' + xmlEscape(ess.keyTerms.join(', ')) + '</p>');
+    // offers), with a length target under it and a line below; the help follows
+    // under the names the class handouts use, Words to Use and Sentence Starters.
+    // A starter's job (Answer, Evidence, Explain) is shown when the unit names it
+    // in `starterLabels`, and blanks are long enough to read as blanks.
+    var blocks = ['<p><span style="font-size: 14pt;"><strong>' + xmlEscape(String(q.question || '').trim()) + '</strong></span></p>',
+                  '<p>' + ESSAY_TARGET + '</p>'];
+    var hasTerms = ess.keyTerms && ess.keyTerms.length;
+    var hasStarters = ess.sentenceStarters && ess.sentenceStarters.length;
+    if (hasTerms || hasStarters) blocks.push('<hr/>');
+    if (hasTerms) {
+      blocks.push('<p><strong>Words to Use:</strong> ' + xmlEscape(ess.keyTerms.join(', ')) + '</p>');
     }
-    if (ess.sentenceStarters && ess.sentenceStarters.length) {
-      blocks.push('<p><strong>Suggested sentence starters:</strong></p>');
-      blocks.push('<ul>' + ess.sentenceStarters.map(function (s) { return '<li>' + xmlEscape(s) + '</li>'; }).join('') + '</ul>');
+    if (hasStarters) {
+      var labels = ess.starterLabels && ess.starterLabels.length === ess.sentenceStarters.length ? ess.starterLabels : null;
+      blocks.push('<p><strong>Sentence Starters:</strong></p>');
+      blocks.push('<ul>' + ess.sentenceStarters.map(function (s, i) {
+        var label = labels && labels[i] ? '<strong>' + xmlEscape(labels[i]) + ':</strong> ' : '';
+        return '<li>' + label + xmlEscape(String(s).replace(/_{2,}/g, '______')) + '</li>';
+      }).join('') + '</ul>');
     }
     var combined = blocks.join('');
     return [

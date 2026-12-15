@@ -221,10 +221,16 @@ var esHtml = unXml((esXml.match(/<mattext texttype="text\/html">([^<]*)<\/mattex
 eq('essay stem is html, not plain text', /<mattext texttype="text\/plain">/.test(esXml), false);
 eq('essay stem html is escaped inside the xml', /<mattext texttype="text\/html">&lt;p&gt;/.test(esXml), true);
 eq('essay question is bold and one size up', esHtml.indexOf('<p><span style="font-size: 14pt;"><strong>How did geography shape the North &amp; South?</strong></span></p>') === 0, true);
-eq('essay key terms get a bold label', esHtml.indexOf('<p><strong>Key terms to consider:</strong> sectionalism, Cotton Kingdom</p>') >= 0, true);
-eq('essay starters get a bold label', esHtml.indexOf('<p><strong>Suggested sentence starters:</strong></p>') >= 0, true);
+eq('essay length target sits under the question', esHtml.indexOf('</strong></span></p><p>Aim for three to four sentences.</p><hr/>') > 0, true);
+eq('essay key terms are Words to Use, as on the handouts', esHtml.indexOf('<hr/><p><strong>Words to Use:</strong> sectionalism, Cotton Kingdom</p>') >= 0, true);
+eq('essay starters get a bold label', esHtml.indexOf('<p><strong>Sentence Starters:</strong></p>') >= 0, true);
 eq('essay starters are a list', esHtml.indexOf('<ul><li>Geography pushed...</li><li>In the North...</li></ul>') >= 0, true);
-eq('essay with no key terms or starters is just the question', unXml((core.renderEssayItem({ id: 0, question: 'Q?', _essay: { keyTerms: [], sentenceStarters: [] }, options: [], correctIndex: -1 }, 1).match(/<mattext texttype="text\/html">([^<]*)<\/mattext>/) || [])[1]), '<p><span style="font-size: 14pt;"><strong>Q?</strong></span></p>');
+eq('essay drops the old labels', /Key terms to consider|Suggested sentence starters/.test(esHtml), false);
+var esLabeled = unXml((core.renderEssayItem({ id: 0, question: 'Q?', _essay: { keyTerms: [], sentenceStarters: ['It failed because ___.', 'One weakness was __, so ___.'], starterLabels: ['Answer', 'Evidence'] }, options: [], correctIndex: -1 }, 1).match(/<mattext texttype="text\/html">([^<]*)<\/mattext>/) || [])[1]);
+eq('essay starters show their job when the unit names it', esLabeled.indexOf('<li><strong>Answer:</strong> It failed because ______.</li><li><strong>Evidence:</strong> One weakness was ______, so ______.</li>') >= 0, true);
+var esMislabeled = unXml((core.renderEssayItem({ id: 0, question: 'Q?', _essay: { keyTerms: [], sentenceStarters: ['A ___.', 'B ___.'], starterLabels: ['Answer'] }, options: [], correctIndex: -1 }, 1).match(/<mattext texttype="text\/html">([^<]*)<\/mattext>/) || [])[1]);
+eq('essay labels are left off when they do not line up with the starters', esMislabeled.indexOf('<li>A ______.</li><li>B ______.</li>') >= 0, true);
+eq('essay with no key terms or starters is just the question', unXml((core.renderEssayItem({ id: 0, question: 'Q?', _essay: { keyTerms: [], sentenceStarters: [] }, options: [], correctIndex: -1 }, 1).match(/<mattext texttype="text\/html">([^<]*)<\/mattext>/) || [])[1]), '<p><span style="font-size: 14pt;"><strong>Q?</strong></span></p><p>Aim for three to four sentences.</p>');
 eq('essay no rubric word', esXml.toLowerCase().indexOf('rubric') === -1, true);
 eq('essay no exemplar', esXml.indexOf('exemplar') === -1, true);
 

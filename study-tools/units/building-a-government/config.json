@@ -1798,7 +1798,8 @@
                 "The Articles of Confederation failed because ___.",
                 "One weakness was ___, which led to ___.",
                 "This showed leaders that ___."
-            ]
+            ],
+            "starterLabels": ["Answer", "Evidence", "Explain"]
         },
         {
             "question": "Was the Great Compromise fair to both large and small states? Explain what each side gained and gave up.",
@@ -1834,7 +1835,8 @@
                 "The Great Compromise was (fair / not fair) because ___.",
                 "Large states wanted ___, while small states wanted ___.",
                 "In the end, each side gave up ___."
-            ]
+            ],
+            "starterLabels": ["Answer", "Evidence", "Explain"]
         },
         {
             "question": "The Constitution never uses the word \"slave,\" yet it protected slavery. Explain how, and what the compromises over slavery cost.",
@@ -1869,7 +1871,8 @@
                 "The Constitution protected slavery by ___.",
                 "Delegates agreed to this because ___.",
                 "The people who paid the cost were ___ because ___."
-            ]
+            ],
+            "starterLabels": ["Answer", "Explain", "Explain"]
         },
         {
             "question": "How do checks and balances keep any one branch from becoming too powerful? Give two real examples.",
@@ -1905,7 +1908,8 @@
                 "Checks and balances work by ___.",
                 "For example, ___ can check ___ by ___.",
                 "This matters because ___."
-            ]
+            ],
+            "starterLabels": ["Answer", "Evidence", "Explain"]
         },
         {
             "question": "Why are treaties with Native nations still important in Washington state today? Use the Constitution in your answer.",
@@ -1941,7 +1945,8 @@
                 "Treaties with Native nations still matter because ___.",
                 "The Constitution shows this when ___.",
                 "One example in Washington is ___."
-            ]
+            ],
+            "starterLabels": ["Answer", "Evidence", "Evidence"]
         },
         {
             "question": "Which right in the Bill of Rights matters most to you, and why did the Anti-Federalists think it needed to be written down?",
@@ -1977,7 +1982,8 @@
                 "The right that matters most to me is ___ because ___.",
                 "For example, ___.",
                 "The Anti-Federalists wanted it written down because ___."
-            ]
+            ],
+            "starterLabels": ["Answer", "Evidence", "Explain"]
         }
     ],
     "typingPassages": [

@@ -433,6 +433,8 @@ A **Print this list** button prints all four parts, with blank lines for the out
 
 The short-answer outlines say the questions are the ones on the quiz, so keep `shortAnswerQuestions` matched to the quiz you give.
 
+**Short answers on a Canvas quiz.** The Question Exporter's Short-answer essays source sends each question to Canvas as formatted text: the question in bold, "Aim for three to four sentences.", a line, then **Words to Use** (`keyTerms`) and **Sentence Starters** (`sentenceStarters`) as a list. To show each starter's job in bold, add a `starterLabels` list beside `sentenceStarters` with one label per starter, in the same order: `"starterLabels": ["Answer", "Evidence", "Explain"]`. Labels are left off if the two lists are not the same length.
+
 ### Which units students see (`opens` and `hidden` in units.json)
 
 Each unit in `study-tools/units/units.json` can carry:
