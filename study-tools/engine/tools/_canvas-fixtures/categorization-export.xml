@@ -1,0 +1,200 @@
+<?xml version="1.0"?>
+<questestinterop xmlns="http://www.imsglobal.org/xsd/ims_qtiasiv1p2" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.imsglobal.org/xsd/ims_qtiasiv1p2 http://www.imsglobal.org/xsd/ims_qtiasiv1p2p1.xsd">
+  <assessment ident="g215b16f566b1cd5ff0546f02cd4f482b" title="Categorization Sample Quiz" external_assignment_id="1871047">
+    <qtimetadata>
+      <qtimetadatafield>
+        <fieldlabel>cc_maxattempts</fieldlabel>
+        <fieldentry>1</fieldentry>
+      </qtimetadatafield>
+    </qtimetadata>
+    <section ident="root_section">
+      <item ident="24647c55e027224adee0bceb226b833d" title="Sample Category Question Title">
+        <itemmetadata>
+          <qtimetadata>
+            <qtimetadatafield>
+              <fieldlabel>question_type</fieldlabel>
+              <fieldentry>categorization_question</fieldentry>
+            </qtimetadatafield>
+            <qtimetadatafield>
+              <fieldlabel>points_possible</fieldlabel>
+              <fieldentry>1.0</fieldentry>
+            </qtimetadatafield>
+            <qtimetadatafield>
+              <fieldlabel>original_answer_ids</fieldlabel>
+              <fieldentry/>
+            </qtimetadatafield>
+            <qtimetadatafield>
+              <fieldlabel>assessment_question_identifierref</fieldlabel>
+              <fieldentry>b23693493a7df174055d909bc14fc167</fieldentry>
+            </qtimetadatafield>
+            <qtimetadatafield>
+              <fieldlabel>calculator_type</fieldlabel>
+              <fieldentry>none</fieldentry>
+            </qtimetadatafield>
+            <qtimetadatafield>
+              <fieldlabel>score_method</fieldlabel>
+              <fieldentry>partial_credit</fieldentry>
+            </qtimetadatafield>
+          </qtimetadata>
+        </itemmetadata>
+        <presentation>
+          <material>
+            <mattext texttype="text/html">&lt;p&gt;Question stem location&lt;/p&gt;</mattext>
+          </material>
+          <response_lid ident="acce1771-eb11-4403-93d8-02a9e8197fb4" rcardinality="Multiple">
+            <material>
+              <mattext texttype="text/plain">category 3</mattext>
+            </material>
+            <render_choice>
+              <response_label ident="001656fb-cfb6-4d74-b377-fb1e4f6252c5">
+                <material>
+                  <mattext texttype="text/plain">answer 3.1</mattext>
+                </material>
+              </response_label>
+              <response_label ident="2a50a597-d91b-4b79-9ff9-adea553e2e60">
+                <material>
+                  <mattext texttype="text/plain">answer 1.1</mattext>
+                </material>
+              </response_label>
+              <response_label ident="7b739e65-863c-4b2a-a0cb-6e4a223ce95a">
+                <material>
+                  <mattext texttype="text/plain">answer 3.2</mattext>
+                </material>
+              </response_label>
+              <response_label ident="875eb33e-da1e-4a3c-a4fc-e0f9e9fca292">
+                <material>
+                  <mattext texttype="text/plain">answer 2.2</mattext>
+                </material>
+              </response_label>
+              <response_label ident="96b16ed8-b2f3-494a-a6ce-e75c068c31c7">
+                <material>
+                  <mattext texttype="text/plain">answer 1.2</mattext>
+                </material>
+              </response_label>
+              <response_label ident="e44f3755-1c0b-41cd-ab8d-1d079a42d255">
+                <material>
+                  <mattext texttype="text/plain">distractor answer</mattext>
+                </material>
+              </response_label>
+              <response_label ident="e86feafe-a7e8-45eb-81a6-b64d2fcd88a5">
+                <material>
+                  <mattext texttype="text/plain">answer 2.1</mattext>
+                </material>
+              </response_label>
+            </render_choice>
+          </response_lid>
+          <response_lid ident="c75a3d0b-2e46-4d1a-be6c-7ebbdc11f0d1" rcardinality="Multiple">
+            <material>
+              <mattext texttype="text/plain">category 1</mattext>
+            </material>
+            <render_choice>
+              <response_label ident="001656fb-cfb6-4d74-b377-fb1e4f6252c5">
+                <material>
+                  <mattext texttype="text/plain">answer 3.1</mattext>
+                </material>
+              </response_label>
+              <response_label ident="2a50a597-d91b-4b79-9ff9-adea553e2e60">
+                <material>
+                  <mattext texttype="text/plain">answer 1.1</mattext>
+                </material>
+              </response_label>
+              <response_label ident="7b739e65-863c-4b2a-a0cb-6e4a223ce95a">
+                <material>
+                  <mattext texttype="text/plain">answer 3.2</mattext>
+                </material>
+              </response_label>
+              <response_label ident="875eb33e-da1e-4a3c-a4fc-e0f9e9fca292">
+                <material>
+                  <mattext texttype="text/plain">answer 2.2</mattext>
+                </material>
+              </response_label>
+              <response_label ident="96b16ed8-b2f3-494a-a6ce-e75c068c31c7">
+                <material>
+                  <mattext texttype="text/plain">answer 1.2</mattext>
+                </material>
+              </response_label>
+              <response_label ident="e44f3755-1c0b-41cd-ab8d-1d079a42d255">
+                <material>
+                  <mattext texttype="text/plain">distractor answer</mattext>
+                </material>
+              </response_label>
+              <response_label ident="e86feafe-a7e8-45eb-81a6-b64d2fcd88a5">
+                <material>
+                  <mattext texttype="text/plain">answer 2.1</mattext>
+                </material>
+              </response_label>
+            </render_choice>
+          </response_lid>
+          <response_lid ident="f550a7d8-2d7c-4408-8086-63441485eab9" rcardinality="Multiple">
+            <material>
+              <mattext texttype="text/plain">category 2</mattext>
+            </material>
+            <render_choice>
+              <response_label ident="001656fb-cfb6-4d74-b377-fb1e4f6252c5">
+                <material>
+                  <mattext texttype="text/plain">answer 3.1</mattext>
+                </material>
+              </response_label>
+              <response_label ident="2a50a597-d91b-4b79-9ff9-adea553e2e60">
+                <material>
+                  <mattext texttype="text/plain">answer 1.1</mattext>
+                </material>
+              </response_label>
+              <response_label ident="7b739e65-863c-4b2a-a0cb-6e4a223ce95a">
+                <material>
+                  <mattext texttype="text/plain">answer 3.2</mattext>
+                </material>
+              </response_label>
+              <response_label ident="875eb33e-da1e-4a3c-a4fc-e0f9e9fca292">
+                <material>
+                  <mattext texttype="text/plain">answer 2.2</mattext>
+                </material>
+              </response_label>
+              <response_label ident="96b16ed8-b2f3-494a-a6ce-e75c068c31c7">
+                <material>
+                  <mattext texttype="text/plain">answer 1.2</mattext>
+                </material>
+              </response_label>
+              <response_label ident="e44f3755-1c0b-41cd-ab8d-1d079a42d255">
+                <material>
+                  <mattext texttype="text/plain">distractor answer</mattext>
+                </material>
+              </response_label>
+              <response_label ident="e86feafe-a7e8-45eb-81a6-b64d2fcd88a5">
+                <material>
+                  <mattext texttype="text/plain">answer 2.1</mattext>
+                </material>
+              </response_label>
+            </render_choice>
+          </response_lid>
+        </presentation>
+        <resprocessing>
+          <outcomes>
+            <decvar maxvalue="100" minvalue="0" varname="SCORE" vartype="Decimal"/>
+          </outcomes>
+          <respcondition>
+            <conditionvar>
+              <varequal respident="c75a3d0b-2e46-4d1a-be6c-7ebbdc11f0d1">2a50a597-d91b-4b79-9ff9-adea553e2e60</varequal>
+              <varequal respident="c75a3d0b-2e46-4d1a-be6c-7ebbdc11f0d1">96b16ed8-b2f3-494a-a6ce-e75c068c31c7</varequal>
+            </conditionvar>
+            <setvar action="Add" varname="SCORE">33.33</setvar>
+          </respcondition>
+          <respcondition>
+            <conditionvar>
+              <varequal respident="f550a7d8-2d7c-4408-8086-63441485eab9">e86feafe-a7e8-45eb-81a6-b64d2fcd88a5</varequal>
+              <varequal respident="f550a7d8-2d7c-4408-8086-63441485eab9">875eb33e-da1e-4a3c-a4fc-e0f9e9fca292</varequal>
+            </conditionvar>
+            <setvar action="Add" varname="SCORE">33.33</setvar>
+          </respcondition>
+          <respcondition>
+            <conditionvar>
+              <varequal respident="acce1771-eb11-4403-93d8-02a9e8197fb4">001656fb-cfb6-4d74-b377-fb1e4f6252c5</varequal>
+              <varequal respident="acce1771-eb11-4403-93d8-02a9e8197fb4">7b739e65-863c-4b2a-a0cb-6e4a223ce95a</varequal>
+            </conditionvar>
+            <setvar action="Add" varname="SCORE">33.33</setvar>
+          </respcondition>
+        </resprocessing>
+      </item>
+    </section>
+  </assessment>
+</questestinterop>

@@ -1798,7 +1798,8 @@
                 "The Articles of Confederation failed because ___.",
                 "One weakness was ___, which led to ___.",
                 "This showed leaders that ___."
-            ]
+            ],
+            "starterLabels": ["Answer", "Evidence", "Explain"]
         },
         {
             "question": "Was the Great Compromise fair to both large and small states? Explain what each side gained and gave up.",
@@ -1834,7 +1835,8 @@
                 "The Great Compromise was (fair / not fair) because ___.",
                 "Large states wanted ___, while small states wanted ___.",
                 "In the end, each side gave up ___."
-            ]
+            ],
+            "starterLabels": ["Answer", "Evidence", "Explain"]
         },
         {
             "question": "The Constitution never uses the word \"slave,\" yet it protected slavery. Explain how, and what the compromises over slavery cost.",
@@ -1869,7 +1871,8 @@
                 "The Constitution protected slavery by ___.",
                 "Delegates agreed to this because ___.",
                 "The people who paid the cost were ___ because ___."
-            ]
+            ],
+            "starterLabels": ["Answer", "Explain", "Explain"]
         },
         {
             "question": "How do checks and balances keep any one branch from becoming too powerful? Give two real examples.",
@@ -1905,7 +1908,8 @@
                 "Checks and balances work by ___.",
                 "For example, ___ can check ___ by ___.",
                 "This matters because ___."
-            ]
+            ],
+            "starterLabels": ["Answer", "Evidence", "Explain"]
         },
         {
             "question": "Why are treaties with Native nations still important in Washington state today? Use the Constitution in your answer.",
@@ -1941,7 +1945,8 @@
                 "Treaties with Native nations still matter because ___.",
                 "The Constitution shows this when ___.",
                 "One example in Washington is ___."
-            ]
+            ],
+            "starterLabels": ["Answer", "Evidence", "Evidence"]
         },
         {
             "question": "Which right in the Bill of Rights matters most to you, and why did the Anti-Federalists think it needed to be written down?",
@@ -1977,7 +1982,8 @@
                 "The right that matters most to me is ___ because ___.",
                 "For example, ___.",
                 "The Anti-Federalists wanted it written down because ___."
-            ]
+            ],
+            "starterLabels": ["Answer", "Evidence", "Explain"]
         }
     ],
     "typingPassages": [
@@ -2127,21 +2133,25 @@
                 {
                     "text": "Overrides a veto with a two-thirds vote",
                     "bin": "legislative",
+                    "check": true,
                     "explanation": "If two-thirds of both the House and the Senate vote again, a bill becomes law without the president."
                 },
                 {
                     "text": "Approves treaties with a two-thirds vote",
                     "bin": "legislative",
+                    "check": true,
                     "explanation": "The president makes treaties, but two-thirds of the Senate must approve them."
                 },
                 {
                     "text": "Impeaches and removes officials",
                     "bin": "legislative",
+                    "check": true,
                     "explanation": "The House impeaches, or accuses, and the Senate holds the trial. Both are part of Congress."
                 },
                 {
                     "text": "Approves the president's choices for judges",
                     "bin": "legislative",
+                    "check": true,
                     "explanation": "The Senate must confirm judges and other top officials, a check on the president."
                 },
                 {
@@ -2157,6 +2167,7 @@
                 {
                     "text": "Vetoes bills passed by Congress",
                     "bin": "executive",
+                    "check": true,
                     "explanation": "A veto is the president's check on Congress."
                 },
                 {
@@ -2167,16 +2178,19 @@
                 {
                     "text": "Chooses Supreme Court justices",
                     "bin": "executive",
+                    "check": true,
                     "explanation": "The president nominates justices, and the Senate confirms them."
                 },
                 {
                     "text": "Pardons people convicted of federal crimes",
                     "bin": "executive",
+                    "check": true,
                     "explanation": "Article II gives the president the power to pardon."
                 },
                 {
                     "text": "Decides whether a law follows the Constitution",
                     "bin": "judicial",
+                    "check": true,
                     "explanation": "This is judicial review. In Marbury v. Madison in 1803, the Supreme Court first used it to strike down a federal law."
                 },
                 {
@@ -2192,6 +2206,7 @@
                 {
                     "text": "Can declare an action of the president unconstitutional",
                     "bin": "judicial",
+                    "check": true,
                     "explanation": "The courts check the president as well as Congress."
                 }
             ]

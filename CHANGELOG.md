@@ -5,6 +5,22 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [8.55.146] - 2026-12-15
+
+### Changed
+- **Short-answer essays in Canvas read like the class handouts.** Under the bold question there is now a length target ("Aim for three to four sentences.") and a thin line that separates the question from the help. The help uses the handouts' names, **Words to Use** and **Sentence Starters**. Blanks in starters are six underscores, so they read as blanks. A starter can show its job in bold (**Answer:**, **Evidence:**, **Explain:**) when the unit names it in a new optional `starterLabels` list beside `sentenceStarters`; Unit 3's six questions have them. Students see no change on the study site. Requested by the teacher on Dec 15. The line and the labels were not import-tested in Canvas before going live.
+
+## [8.55.145] - 2026-12-15
+
+### Fixed
+- **Short-answer essays exported to Canvas were hard to read.** The question, the key terms and the sentence starters arrived as one run-on paragraph, because Canvas joins plain-text lines together. The Question Exporter now sends the stem as formatted text: the question in bold and one size larger (14pt), a bold **Key terms to consider:** line, and the sentence starters as a bulleted list under a bold label. The content is the same. Reported by the teacher on Dec 15 with a screenshot of the imported question. Quizzes already in Canvas keep the old look; export and import again to get the new one.
+
+## [8.55.144] - 2026-12-15
+
+### Added
+- **A Power Sort can go on a Canvas quiz.** The Question Exporter has a new **Power Sort** source. For Canvas it builds one drag-and-sort **Categorization** question for New Quizzes, copied from a Categorization question Canvas itself exported (kept as `_canvas-fixtures/categorization-export.xml`). **Pick a quiz set: 4, 3 and 3** selects ten powers, four from the category with the most and three from each of the others, with exactly one check on another branch in each category; the selection can be changed in Refine. The question's instruction is written from the real counts ("Two categories get 3 powers each, and one category gets 4."), and Canvas scores it by category. The same powers export as multiple choice, one question per power with the categories as the three choices, for Blooket, GiMKit or Canvas. Works for both Unit 3 sorts. Requested by the teacher on Dec 15. Plan: `docs/plans/2026-12-15-power-sort-export.md`. Tested in a browser and against the package checker; not yet imported into Canvas.
+- **Checks on another branch are marked in Which Branch?** Nine powers carry `"check": true` (override a veto, approve treaties, impeach, approve judges; veto, choose justices, pardon; rule on a law, rule on the president). Students see no change. The teacher should confirm the list.
+
 ## [8.55.143] - 2026-11-16
 
 ### Fixed

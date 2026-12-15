@@ -433,6 +433,8 @@ A **Print this list** button prints all four parts, with blank lines for the out
 
 The short-answer outlines say the questions are the ones on the quiz, so keep `shortAnswerQuestions` matched to the quiz you give.
 
+**Short answers on a Canvas quiz.** The Question Exporter's Short-answer essays source sends each question to Canvas as formatted text: the question in bold, "Aim for three to four sentences.", a line, then **Words to Use** (`keyTerms`) and **Sentence Starters** (`sentenceStarters`) as a list. To show each starter's job in bold, add a `starterLabels` list beside `sentenceStarters` with one label per starter, in the same order: `"starterLabels": ["Answer", "Evidence", "Explain"]`. Labels are left off if the two lists are not the same length.
+
 ### Which units students see (`opens` and `hidden` in units.json)
 
 Each unit in `study-tools/units/units.json` can carry:
@@ -789,7 +791,9 @@ Write each wrong cause as a real misconception from the unit (for example "the p
 | `category` | | A vocabulary category; the sort stays locked until that category unlocks |
 | `prompt` | | The question above each item |
 | `bins` | Yes | Two to four bins, each with an `id`, a `label`, an optional `hint` and an optional `icon` (a Font Awesome name such as `fas fa-landmark`). A bin with no `icon` gets a plain shape. Each bin's colour comes from its position |
-| `items` | Yes | Each has `text`, the `bin` id it belongs in, and an `explanation` shown after the student answers |
+| `items` | Yes | Each has `text`, the `bin` id it belongs in, and an `explanation` shown after the student answers. An optional `"check": true` marks a power that is a check on another branch; students never see it, and the Question Exporter uses it when it picks a quiz set |
+
+**Putting a sort on a Canvas quiz.** In the Question Exporter, set the destination to Canvas QTI and pick the **Power Sort** source. Choose the sort, then click **Pick a quiz set: 4, 3 and 3** to select ten powers: four from the category with the most powers and three from each of the others, with exactly one check on another branch in each category when the sort marks them. Change the selection in Refine if you like. The selected powers become one drag-and-sort **Categorization** question (New Quizzes only), and its instruction is written from the real counts: "Drag all 10 powers into the right category. Two categories get 3 powers each, and one category gets 4." Canvas scores it by category. Set the question type to multiple choice, or the destination to Blooket or GiMKit, to get one question per power with the categories as the choices.
 
 Items come in a random order and there is no timer. Each bin shows its symbol, its colour and how many items it holds so far; on a keyboard, the number keys 1 to 4 choose a bin. The end screen is a finished chart of every item under the bin where it belongs, with the missed ones marked. Missed items are also listed with their explanations, and **Practice the ones I missed** replays only those. The best score for each sort syncs across devices.
 

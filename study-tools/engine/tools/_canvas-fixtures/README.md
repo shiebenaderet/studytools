@@ -9,6 +9,8 @@ regression baselines.
 | `short-answer.zip` | civil-war / fib (first 2) | 2 short_answer | 2026-05-30 | 2026-05-30 |
 | `essay.zip` | civil-war / shortAnswer (first 2) | 2 essay | 2026-05-30 | 2026-05-30 |
 
+`categorization-export.xml` is different: it is a Categorization question **Canvas itself exported** from New Quizzes (2026-12-15, a sample quiz with three categories, six answers and one distractor). `question-export-core.test.js` holds the exporter's Categorization output to its shape.
+
 ## Verification status
 
 Each fixture currently passes:

@@ -44,6 +44,14 @@ fs.promises.readFile(zipPath).then(function (buf) {
     if (!m) errors.push('assessment ident missing');
     else if (m[1] !== folder) errors.push('assessment ident (' + m[1] + ') != folder/file (' + folder + ')');
 
+    // A Categorization question (New Quizzes) repeats its answers under every
+    // category, so it is checked on its own terms and left out of the check below.
+    var core = require('./question-export-core.js');
+    (inner.match(/<item [\s\S]*?<\/item>/g) || []).forEach(function (item) {
+      if (item.indexOf('<fieldentry>categorization_question</fieldentry>') < 0) return;
+      inner = inner.replace(item, '');
+      core.checkCategorizationItem(item).forEach(function (e) { errors.push(e); });
+    });
     var identMatches = (inner.match(/<response_label ident="([^"]+)"/g) || []);
     var values = identMatches.map(function (s) { return s.replace(/<response_label ident="/, '').replace(/"$/, ''); });
     var seen = {};
